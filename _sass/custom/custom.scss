@@ -156,12 +156,21 @@ h1.fs-9 {
   display: none;
 }
 
+// 넓은 화면에서는 목차 유무와 상관없이 .main 폭을 고정해
+// 페이지를 옮겨 다녀도 헤더(검색·테마·GitHub) 위치가 바뀌지 않게 한다.
+// (JS 가 has-page-outline 을 붙이기 전/후로 헤더가 늘어나는 깜빡임도 방지)
+@media (min-width: 75rem) {
+  .side-bar + .main {
+    max-width: $content-width + 16rem;
+  }
+
+  .main-content {
+    max-width: $content-width;
+  }
+}
+
 html.has-page-outline {
   @media (min-width: 75rem) {
-    .main {
-      max-width: $content-width + 16rem;
-    }
-
     .page-body {
       display: flex;
       align-items: flex-start;
@@ -419,4 +428,25 @@ $dark-callout-colors: (
   background-color: $yellow-000;
   border-radius: $border-radius;
   vertical-align: 1px;
+}
+
+// ---------------------------------------------------------------------------
+// 검색 결과 화면
+// - 결과 뒤 배경을 더 어둡게 해 본문과 구분 (다크 모드는 더 진하게)
+// - 넓은 화면에서는 결과창 폭을 넓혀 제목이 두 줄로 꺾이지 않게 함
+// ---------------------------------------------------------------------------
+.search-overlay {
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+html[data-jtd-theme="dark"] .search-overlay {
+  background-color: rgba(0, 0, 0, 0.65);
+}
+
+@media (min-width: 75rem) {
+  .search-active .search-input-wrap,
+  .search-results {
+    width: 44rem;
+    max-width: 44rem;
+  }
 }
