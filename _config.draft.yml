@@ -1,0 +1,41 @@
+# 로컬 초안 미리보기 전용 설정 (배포에는 사용되지 않음)
+# 사용법: bundle exec jekyll serve --config _config.yml,_config.draft.yml
+# _config.yml 에서 제외한 초안 폴더(network, monitoring, infra, devops, security, troubleshooting)를 포함해 빌드합니다.
+url: "http://localhost:4000"
+exclude:
+  # from https://github.com/jekyll/jekyll/blob/master/lib/site_template/_config.yml:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  # specific to the theme website:
+  - bin/
+  - lib/
+  - "*.gemspec"
+  - "*.gem"
+  - LICENSE.txt
+  - package.json
+  - package-lock.json
+  - Rakefile
+  - README.md
+  - CODE_OF_CONDUCT.md
+  - docker-compose.yml
+  - Dockerfile
+  # theme test code
+  - fixtures/
+  # reference materials (not published)
+  - docs/reference/
+  - docs/test-giscus.md
+  # do not publish README guidance pages under assets/images on GitHub Pages
+  - assets/images/README.md
+  - assets/images/**/README.md
+  - MIGRATION.md
+  - CHANGELOG.md
+  # Playwright MCP 스크린샷·로그 (빌드 제외)
+  - .playwright-mcp/

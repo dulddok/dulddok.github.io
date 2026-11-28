@@ -63,10 +63,15 @@ exclude:
   - fixtures/
   # reference materials (not published)
   - docs/reference/
+  - docs/test-giscus.md
   # draft materials (not published)
   - docs/network/
   - docs/zabbix/
   - docs/monitoring/
+  - docs/infra/
+  - docs/devops/
+  - docs/security/
+  - docs/troubleshooting/
   # do not publish README guidance pages under assets/images on GitHub Pages
   - assets/images/README.md
   - assets/images/**/README.md
