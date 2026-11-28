@@ -252,3 +252,107 @@ html.has-page-outline {
     height: auto;
   }
 }
+
+// ---------------------------------------------------------------------------
+// 한글 줄바꿈: 단어(어절) 중간에서 끊기지 않도록 keep-all 적용
+// 긴 URL·영문 토큰은 넘칠 때만 끊어 가로 스크롤을 막는다.
+// ---------------------------------------------------------------------------
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+pre,
+pre code {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+// ---------------------------------------------------------------------------
+// 다크 모드 콜아웃 대비 보정
+// callouts_level: quiet 에서는 제목/테두리에 *-300(어두운 색)이 쓰여
+// 다크 배경에서 거의 보이지 않으므로 밝은 톤으로 덮어쓴다.
+// ---------------------------------------------------------------------------
+$dark-callout-colors: (
+  highlight: #ffe17a,
+  important: #7db4ff,
+  new: #6fdba5,
+  note: #b9a8ff,
+  warning: #ff9494,
+);
+
+@each $name, $color in $dark-callout-colors {
+  html[data-jtd-theme="dark"] {
+    p.#{$name},
+    blockquote.#{$name},
+    p.#{$name}-title,
+    blockquote.#{$name}-title {
+      border-left-color: $color;
+    }
+
+    p.#{$name}::before,
+    blockquote.#{$name}::before,
+    p.#{$name} > .#{$name}-title,
+    blockquote.#{$name} > .#{$name}-title,
+    p.#{$name}-title > p:first-child,
+    blockquote.#{$name}-title > p:first-child {
+      color: $color;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 모바일 상단바: 검색·테마 전환 버튼 (md 이상에서는 기존 헤더 사용)
+// ---------------------------------------------------------------------------
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  height: 100%;
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+.site-header-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px; // 터치 타깃 (이 테마의 rem 은 약 14px 이라 px 로 지정)
+  min-height: 44px;
+  padding: 0;
+  color: $link-color;
+  cursor: pointer;
+
+  .icon,
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
+  }
+
+  &:hover {
+    background-color: rgba($feedback-color, 0.8);
+  }
+}
+
+// 상단바 토글은 .theme-toggle 기본 padding/height 를 쓰지 않음
+.site-header-actions .theme-toggle {
+  height: auto;
+  padding: 0;
+}
+
+// 모바일에서는 상단바 토글만 쓰고, 메뉴 하단의 중복 토글은 숨김
+.aux-nav .theme-toggle {
+  display: none;
+
+  @include mq(md) {
+    display: inline-flex;
+  }
+}
+
+// 메뉴 버튼도 44px 이상 확보
+.site-header .site-button {
+  min-width: 44px;
+  justify-content: center;
+}

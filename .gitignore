@@ -5,3 +5,5 @@ _site
 _posts
 # Reference materials (not published)
 docs/_reference/
+# Playwright MCP screenshots/logs
+.playwright-mcp/

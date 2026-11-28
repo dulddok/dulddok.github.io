@@ -72,6 +72,8 @@ exclude:
   - assets/images/**/README.md
   - MIGRATION.md
   - CHANGELOG.md
+  # Playwright MCP 스크린샷·로그 (빌드 제외)
+  - .playwright-mcp/
 
 # Set a path/url to a logo that will be displayed instead of the title
 #logo: "/assets/images/just-the-docs.png"
@@ -101,7 +103,8 @@ search:
   rel_url: true
   # Enable or disable the search button that appears in the bottom right corner of every page
   # Supports true or false (default)
-  button: true
+  # 데스크톱은 헤더 검색창, 모바일은 상단바 검색 버튼이 있어 플로팅 버튼은 끔
+  button: false
   # Focus the search input by pressing `ctrl + focus_shortcut_key` (or `cmd + focus_shortcut_key` on macOS)
   focus_shortcut_key: "k"
 

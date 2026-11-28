@@ -28,8 +28,9 @@
   (function() {
     var LIGHT_THEME = 'blue';
     var DARK_THEME = 'dark';
-    var toggle = document.getElementById('theme-toggle');
-    if (!toggle || typeof jtd === 'undefined') return;
+    /* 데스크톱(aux nav)과 모바일(상단바) 토글을 모두 연결 */
+    var toggles = Array.prototype.slice.call(document.querySelectorAll('.theme-toggle'));
+    if (!toggles.length || typeof jtd === 'undefined') return;
 
     function currentTheme() {
       return document.documentElement.getAttribute('data-jtd-theme') || LIGHT_THEME;
@@ -48,26 +49,54 @@
       );
     }
 
+    function syncPressed(theme) {
+      toggles.forEach(function(t) {
+        t.setAttribute('aria-pressed', theme === DARK_THEME ? 'true' : 'false');
+      });
+    }
+
     function setTheme(theme) {
       jtd.setTheme(theme);
       document.documentElement.setAttribute('data-jtd-theme', theme);
       try { localStorage.setItem('jtd-theme', theme); } catch (e) {}
-      toggle.setAttribute('aria-pressed', theme === DARK_THEME ? 'true' : 'false');
+      syncPressed(theme);
       applyGiscusTheme(theme);
       if (typeof window.jtdApplyMermaidTheme === 'function') {
         window.jtdApplyMermaidTheme();
       }
     }
 
-    toggle.setAttribute('aria-pressed', currentTheme() === DARK_THEME ? 'true' : 'false');
+    syncPressed(currentTheme());
 
-    jtd.addEvent(toggle, 'click', function() {
-      setTheme(currentTheme() === DARK_THEME ? LIGHT_THEME : DARK_THEME);
+    toggles.forEach(function(t) {
+      jtd.addEvent(t, 'click', function() {
+        setTheme(currentTheme() === DARK_THEME ? LIGHT_THEME : DARK_THEME);
+      });
     });
 
     window.addEventListener('message', function(event) {
       if (event.origin !== 'https://giscus.app') return;
       applyGiscusTheme(currentTheme());
     });
+
+    /* 모바일 상단바 검색 버튼: 메뉴를 닫고 상단 검색창을 열어 포커스 */
+    var mobileSearch = document.getElementById('mobile-search-button');
+    var mainHeader = document.getElementById('main-header');
+    var searchInput = document.getElementById('search-input');
+    if (mobileSearch && mainHeader && searchInput) {
+      jtd.addEvent(mobileSearch, 'click', function(e) {
+        e.preventDefault();
+        var menuButton = document.getElementById('menu-button');
+        var siteNav = document.getElementById('site-nav');
+        if (menuButton && menuButton.classList.contains('nav-open')) {
+          menuButton.classList.remove('nav-open');
+          menuButton.setAttribute('aria-pressed', 'false');
+          if (siteNav) siteNav.classList.remove('nav-open');
+        }
+        mainHeader.classList.add('nav-open');
+        window.scrollTo(0, 0);
+        searchInput.focus();
+      });
+    }
   })();
 </script>
