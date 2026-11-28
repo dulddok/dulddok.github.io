@@ -1,6 +1,6 @@
 ---
 title: 트러블슈팅 사례
-parent: network 에 대한 정리
+parent: 네트워크
 nav_order: 7
 ---
 

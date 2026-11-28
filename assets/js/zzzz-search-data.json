@@ -80,6 +80,8 @@ permalink: /assets/js/search-data.json
             {%- capture url -%}{{ url | append: '#' | append: id }}{%- endcapture -%}
           {%- endif -%}
         {%- endif -%}
+        {%- comment -%} 카테고리 페이지의 "목차" 섹션(다른 글 제목 나열)은 검색 잡음이라 제외 {%- endcomment -%}
+        {%- unless title == "목차" -%}
   {%- unless i == 0 -%},{%- endunless -%}
   "{{ i }}": {
     "doc": {{ page.title | jsonify }},
@@ -90,6 +92,7 @@ permalink: /assets/js/search-data.json
     "relUrl": "{{ url }}"
   }
         {%- assign i = i | plus: 1 -%}
+        {%- endunless -%}
       {%- endfor -%}
       {%- unless title_found -%}
   {%- unless i == 0 -%},{%- endunless -%}

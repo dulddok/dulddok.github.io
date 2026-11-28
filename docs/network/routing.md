@@ -1,6 +1,6 @@
 ---
 title: 라우팅과 서브넷팅
-parent: network 에 대한 정리
+parent: 네트워크
 nav_order: 3
 ---
 

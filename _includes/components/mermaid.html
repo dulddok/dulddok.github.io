@@ -21,6 +21,14 @@ Theme follows the site toggle (`data-jtd-theme`) via window.jtdApplyMermaidTheme
         darkMode: dark,
         background: 'transparent'
       });
+      /* 다크 모드: 연결선 라벨·서브그래프가 회색 박스로 튀지 않게 사이트 배경 톤에 맞춘다 */
+      if (dark) {
+        Object.assign(themeVariables, {
+          edgeLabelBackground: '#27262b',
+          clusterBkg: '#31343f',
+          clusterBorder: '#5c5962'
+        });
+      }
       return Object.assign({}, extra, {
         startOnLoad: false,
         theme: dark ? 'dark' : 'default',

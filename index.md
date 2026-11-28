@@ -77,8 +77,6 @@ hero_ctas:
 
 </div>
 
----
-
 {% raw %}
 <!--
 {: .warning }

@@ -1,6 +1,6 @@
 ---
 title: OSI 7계층
-parent: network 에 대한 정리
+parent: 네트워크
 nav_order: 1
 ---
 

@@ -1,12 +1,12 @@
 ---
 layout: default
-title: network 에 대한 정리
+title: 네트워크
 nav_order: 1
 has_children: true
 comments: false
 ---
 
-# network 에 대한 정리
+# 네트워크
 
 실무에서 자주 다루는 네트워크 개념, 트러블슈팅, 도구 사용법 등을 정리합니다.
 

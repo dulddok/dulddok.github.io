@@ -149,9 +149,8 @@ nav_enabled: true
 nav_sort: case_sensitive # Capital letters sorted before lowercase
 
 # External navigation links
-nav_external_links:
-  - title: Github
-    url: https://github.com/dulddok
+# 사이드바 GitHub 링크는 헤더 GitHub 링크·홈 배지와 중복이라 제거
+nav_external_links: []
   
 
 # Show navigation error report

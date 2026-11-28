@@ -1,6 +1,6 @@
 ---
 title: 방화벽 및 NAT
-parent: network 에 대한 정리
+parent: 네트워크
 nav_order: 4
 ---
 
