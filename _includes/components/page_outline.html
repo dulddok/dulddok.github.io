@@ -1,5 +1,7 @@
 {% comment %}
   On-page outline (이 페이지 목차). Built from heading anchors in main.
+  - 넓은 화면(75rem 이상): 오른쪽 sticky 목차
+  - 좁은 화면: 본문 상단의 접히는 목차 (<details>)
   Disable with `page_outline: false` in front matter.
 {% endcomment %}
 {% unless page.page_outline == false %}
@@ -26,8 +28,20 @@
     if (headings.length < 2) return;
 
     var ignoreObserverUntil = 0;
+    var links = [];
 
-    headings.forEach(function(heading) {
+    /* 좁은 화면용 접히는 목차 (compress_html 때문에 // 주석 사용 금지) */
+    var inline = document.createElement('details');
+    inline.className = 'page-outline-inline';
+    var summary = document.createElement('summary');
+    summary.className = 'page-outline-inline__summary';
+    summary.textContent = '이 페이지 목차';
+    var inlineList = document.createElement('ul');
+    inlineList.className = 'page-outline__list';
+    inline.appendChild(summary);
+    inline.appendChild(inlineList);
+
+    function buildItem(heading, onNavigate) {
       var item = document.createElement('li');
       item.className = 'page-outline__item page-outline__item--h' + heading.tagName.charAt(1);
 
@@ -38,6 +52,7 @@
 
       link.addEventListener('click', function(event) {
         event.preventDefault();
+        if (onNavigate) onNavigate();
         ignoreObserverUntil = Date.now() + 700;
         heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
         if (history.replaceState) {
@@ -47,16 +62,28 @@
       });
 
       item.appendChild(link);
-      list.appendChild(item);
+      links.push(link);
+      return item;
+    }
+
+    headings.forEach(function(heading) {
+      list.appendChild(buildItem(heading));
+      inlineList.appendChild(buildItem(heading, function() { inline.open = false; }));
     });
+
+    /* 첫 h1 바로 아래에, 없으면 본문 맨 위에 삽입 */
+    var h1 = main.querySelector('h1');
+    if (h1 && h1.parentNode === main) {
+      main.insertBefore(inline, h1.nextSibling);
+    } else {
+      main.insertBefore(inline, main.firstChild);
+    }
 
     nav.hidden = false;
     document.documentElement.classList.add('has-page-outline');
 
-    var links = list.querySelectorAll('.page-outline__link');
-
     function setActive(id) {
-      Array.prototype.forEach.call(links, function(link) {
+      links.forEach(function(link) {
         var active = link.getAttribute('href') === '#' + id;
         link.classList.toggle('is-active', active);
         if (active) {

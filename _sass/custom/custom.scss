@@ -157,7 +157,7 @@ h1.fs-9 {
 }
 
 html.has-page-outline {
-  @media (min-width: 96rem) {
+  @media (min-width: 75rem) {
     .main {
       max-width: $content-width + 16rem;
     }
@@ -184,6 +184,42 @@ html.has-page-outline {
       padding-left: $sp-3;
       border-left: 1px solid $border-color;
     }
+  }
+}
+
+// 좁은 화면용 접히는 목차
+.page-outline-inline {
+  margin: $sp-4 0 $sp-6;
+  padding: $sp-2 $sp-4;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+
+  .page-outline__list {
+    margin: $sp-2 0 $sp-1;
+  }
+
+  .page-outline__item {
+    margin: 0;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  @media (min-width: 75rem) {
+    display: none;
+  }
+}
+
+.page-outline-inline__summary {
+  font-size: $font-size-3;
+  font-weight: 700;
+  color: $nav-child-link-color;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    color: $link-color;
   }
 }
 
@@ -233,7 +269,8 @@ html.has-page-outline {
 }
 
 @media print {
-  .page-outline {
+  .page-outline,
+  .page-outline-inline {
     display: none !important;
   }
 }
@@ -355,4 +392,31 @@ $dark-callout-colors: (
 .site-header .site-button {
   min-width: 44px;
   justify-content: center;
+}
+
+// ---------------------------------------------------------------------------
+// 목차 중복 제거
+// "이 페이지" 목차(오른쪽 sticky / 좁은 화면 접이식)가 만들어진 페이지에서는
+// 마크다운 {:toc} 로 생성된 번호 목차를 화면에서 숨긴다.
+// 아웃라인이 없는 페이지(page_outline: false, 제목 2개 미만)에서는 그대로 보이고,
+// 인쇄 시에는 아웃라인이 숨겨지므로 번호 목차를 다시 보여준다.
+// ---------------------------------------------------------------------------
+@media screen {
+  html.has-page-outline #markdown-toc {
+    display: none;
+  }
+}
+
+// 홈 최근 문서 카드: 초안 배지
+.recent-doc-badge {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: $grey-dk-300;
+  background-color: $yellow-000;
+  border-radius: $border-radius;
+  vertical-align: 1px;
 }

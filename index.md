@@ -55,9 +55,17 @@ hero_ctas:
     {% if doc.description %}
       <p>{{ doc.description }}</p>
     {% endif %}
-    <small>
-      {{ doc.path | split: '/' | slice: 1, 2 | join: ' › ' }}
-      • {{ doc.last_modified_date | date: "%Y년 %m월 %d일" }}
+    {% comment %} 경로(파일명) 대신 사이드바 메뉴 제목(grand_parent › parent)을 표시 {% endcomment %}
+    {% if doc.grand_parent %}
+      {% assign doc_category = doc.grand_parent | append: ' › ' | append: doc.parent %}
+    {% elsif doc.parent %}
+      {% assign doc_category = doc.parent %}
+    {% else %}
+      {% assign doc_category = "" %}
+    {% endif %}
+    <small class="recent-doc-meta">
+      {% if doc.draft %}<span class="recent-doc-badge">초안</span>{% endif %}
+      {% if doc_category != "" %}{{ doc_category }} • {% endif %}{{ doc.last_modified_date | date: "%Y년 %-m월 %-d일" }}
     </small>
   </div>
 {% endfor %}
