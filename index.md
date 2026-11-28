@@ -5,6 +5,7 @@ nav_order: 0
 comments: false
 has_toc: false
 page_outline: false
+search_exclude: true # 최근 문서 카드가 다른 글 제목을 담고 있어 검색 결과에 섞이지 않게 제외
 description: "덜똑의 기술 블로그 - 모니터링, 개발 팁, 기술 리뷰를 다루는 블로그입니다. 실무 경험과 문제 해결 방법을 공유합니다."
 permalink: /
 hero_body: "덜똑의 기술 블로그 - 모니터링, 개발 실무 팁, 그리고 다양한 기술 경험을 공유하는 공간입니다."
